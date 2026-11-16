@@ -1,0 +1,80 @@
+
+import React, { useEffect, useState } from 'react'
+import Card from 'react-bootstrap/Card';
+import { displayHomeApi } from '../service/apiService';
+import { Link } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faPlus } from '@fortawesome/free-solid-svg-icons';
+
+function Home() {
+  const[movies,setMovies]=useState([])
+  const[dummyMovies,setDummyMovies]=useState([])
+  const [hover,setHover]=useState(null)
+  const[searchKey,setSearchKey]=useState("")
+  
+      
+  useEffect(()=>
+  {  
+    displayDetails()
+  },[])
+
+   useEffect(()=>
+  {
+    setMovies(dummyMovies.filter(item=>item?.title.toLowerCase().includes(searchKey.toLowerCase())))
+  },[searchKey])
+
+  const displayDetails=async()=>
+  {
+      const response=await displayHomeApi()
+      if(response.status==200)
+      {
+         console.log(response.data)
+         setMovies(response.data)
+         setDummyMovies(response.data)
+      }
+  }       
+
+  return (
+    <div className='container my-5'>
+       <h1 className='text-danger text-center fs-2'>CINESPHERE-MOVIE MANAGEMENT APP</h1>
+          <div className='d-flex justify-content-center align-items-center flex-row'>
+           
+            <input type='text' onChange={(e)=>setSearchKey(e.target.value)} className='me-5 form-control w-25 mt-3 pt-2' placeholder='Search your favourite movie'/>
+            <Link to={'/add-movie'}><button className='btn btn-success mt-3  ms-5 '><FontAwesomeIcon icon={faPlus}/>Add Movie</button></Link>
+            </div>
+            
+          <div className='row pt-4'>     
+             {
+                movies?.map((movie)=>(
+                   <div key={movie?.id} className='col-lg-4'>
+          <Card className='shadow p-2 w-75 my-2' 
+          style={{
+        transition: '0.5s ease',
+        transform: hover === movie.id ? 'scale(1.05)' : 'scale(1)',
+        boxShadow: hover === movie.id
+          ? '0px 8px 20px rgba(0,0,0,0.3)'
+          : 'none',
+        cursor: 'pointer'
+      }}  
+      onMouseEnter={() => setHover(movie.id)}
+      onMouseLeave={() => setHover(null)}  >
+      <Card.Img variant="top" src={movie?.poster} style={{height:'250px'}} className='w-100' />
+      <Card.Body className='text-center'>
+        <Card.Title><b>{movie?.title}</b></Card.Title>
+        <Card.Text>Year:{movie?.year}</Card.Text>
+       <Link to={`/movie-details/${movie?.id}`}> <button className='btn btn-info'>View Details</button></Link>
+      </Card.Body>
+    </Card>    
+                
+              </div>
+                ))
+             }
+
+
+          </div>
+
+    </div>
+  )
+}
+
+export default Home
