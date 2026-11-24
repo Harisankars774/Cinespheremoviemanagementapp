@@ -22,8 +22,8 @@ function Footer() {
             <div className="col-md-4 mb-3">
               <h5 className="text-info">Quick Links</h5>
              <Link to={'/'} className='text-light text-decoration-none'> <p>Home</p></Link>
-              <p>Watchlist</p>
-              <p>Add Movie</p>
+            <Link to={'/watchlist'} className='text-light text-decoration-none'> <p>Watchlist</p></Link>
+             <Link to={'/add-movie'}  className='text-light text-decoration-none'><p>Add Movie</p> </Link>
             </div>
 
             <div className="col-md-4 mb-3">
@@ -40,7 +40,7 @@ function Footer() {
             </div>
 
           </div>
-        </div>
+        </div>  
 
         <div className="text-center py-3">
           <p className="mb-0">

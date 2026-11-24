@@ -25,3 +25,17 @@ export const deleteMovieApi=async(movieId)=>
    return await axiosService("DELETE",`/movies/${movieId}`,{})
 }
 
+export const addWatchListApi=async(movieDetails)=>
+{
+   return await axiosService("POST","/watchlist",movieDetails)
+}
+
+export const getWatchListApi=async()=>
+{
+   return await axiosService("GET","/watchlist",{})
+}
+
+export const deleteWatchListApi=async(movieId)=>
+{
+   return await axiosService("DELETE",`/watchlist/${movieId}`,{})
+}

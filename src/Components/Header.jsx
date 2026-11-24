@@ -29,8 +29,8 @@ function Header() {
            <Link to={'/'} style={{color:'white',textDecoration:'none'}}> Cinesphere</Link>
           </Typography>
             <Button color="inherit"><Link to={'/'} className='text-light text-decoration-none'>Home</Link></Button>
-            <Button color="inherit">Movies</Button>
-             <Button color="inherit">Recommend</Button>
+            <Button color="inherit"><Link to={'/watchlist'} className='text-light text-decoration-none mx-3'> Watchlist</Link></Button>
+            
           <Tooltip title={details}><Button color="inherit">About Us</Button></Tooltip>  
         </Toolbar>
       </AppBar>

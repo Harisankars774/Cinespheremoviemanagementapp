@@ -5,14 +5,21 @@ import { displayHomeApi } from '../service/apiService';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus } from '@fortawesome/free-solid-svg-icons';
+import { FaBackward, FaForward } from 'react-icons/fa';
 
 function Home() {
+  
   const[movies,setMovies]=useState([])
   const[dummyMovies,setDummyMovies]=useState([])
   const [hover,setHover]=useState(null)
   const[searchKey,setSearchKey]=useState("")
   
-      
+  const[currentPage,setCurrentPage]=useState(1)
+  const moviesPerPage=9
+  const totalPages= Math.ceil(movies.length/moviesPerPage)
+  const currentPageLastIndex=currentPage * moviesPerPage
+  const currentPageFirstIndex=currentPageLastIndex-moviesPerPage
+  const visibleMovies=movies.slice(currentPageFirstIndex,currentPageLastIndex)
   useEffect(()=>
   {  
     displayDetails()
@@ -21,7 +28,8 @@ function Home() {
    useEffect(()=>
   {
     setMovies(dummyMovies.filter(item=>item?.title.toLowerCase().includes(searchKey.toLowerCase())))
-  },[searchKey])
+     setCurrentPage(1)
+  },[searchKey,dummyMovies])
 
   const displayDetails=async()=>
   {
@@ -30,7 +38,7 @@ function Home() {
       {
          console.log(response.data)
          setMovies(response.data)
-         setDummyMovies(response.data)
+         setDummyMovies(response.data)  
       }
   }       
 
@@ -45,7 +53,7 @@ function Home() {
             
           <div className='row pt-4'>     
              {
-                movies?.map((movie)=>(
+                visibleMovies?.map((movie)=>(
                    <div key={movie?.id} className='col-lg-4'>
           <Card className='shadow p-2 w-75 my-2' 
           style={{
@@ -71,6 +79,12 @@ function Home() {
              }
 
 
+          </div>
+          
+          <div className='d-flex justify-content-center align-items-center my-4'>
+            <button disabled={currentPage==1} onClick={()=>setCurrentPage(currentPage-1)} className='btn fs-3'><FaBackward /></button>
+            {currentPage} of {totalPages}
+            <button disabled={currentPage==totalPages}  onClick={()=>setCurrentPage(currentPage+1)} className='btn fs-3'><FaForward /></button>
           </div>
 
     </div>
