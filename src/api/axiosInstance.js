@@ -1,9 +1,9 @@
 import axios from "axios";
 const axiosInstance=axios.create({
-    baseURL:"http://localhost:3000", //backend url
+    baseURL:"https://cineshpereserver.onrender.com", //backend url
     timeout:50000
 })
-
+      
 //global error handling
 
 axiosInstance.interceptors.response.use(
