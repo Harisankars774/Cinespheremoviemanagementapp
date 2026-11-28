@@ -8,11 +8,12 @@ import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import { FaBackward, FaForward } from 'react-icons/fa';
 
 function Home() {
-    
+
   const[movies,setMovies]=useState([])
   const[dummyMovies,setDummyMovies]=useState([])
   const [hover,setHover]=useState(null)
   const[searchKey,setSearchKey]=useState("")
+  const [genre,setGenre]=useState("All Genres")
 
   const[currentPage,setCurrentPage]=useState(1)
   const moviesPerPage=9
@@ -26,11 +27,38 @@ function Home() {
     displayDetails()
   },[])
 
+  // Search functionality
   useEffect(()=>
   {
     setMovies(dummyMovies.filter(item=>item?.title.toLowerCase().includes(searchKey.toLowerCase())))
     setCurrentPage(1)
   },[searchKey,dummyMovies])
+
+  // Filter by Genre
+  useEffect(()=>
+  {
+    if(genre==="All Genres")
+    {
+      setMovies(dummyMovies)
+    }
+    else if(genre==="Others")
+    {
+      setMovies(dummyMovies.filter(item=>
+        !["Action","Comedy","Thriller","Drama"].some(g=>
+          item.genre.toLowerCase().includes(g.toLowerCase())
+        )
+      ))
+    }
+    else
+    {
+      setMovies(dummyMovies.filter(item=>
+        item.genre.toLowerCase().includes(genre.toLowerCase())
+      ))
+    }
+
+    setCurrentPage(1)
+
+  },[genre,dummyMovies])
 
   const displayDetails=async()=>
   {
@@ -43,7 +71,7 @@ function Home() {
     }
   }
 
-  return (
+  return (     
     <div>
 
       {/* Hero section */}
@@ -64,6 +92,9 @@ function Home() {
           <h1 className='fs-1 fw-bold'>
             Welcome to CINESPHERE
           </h1>
+           <h3 className='my-4'>
+           The Movie Management App
+          </h3>
 
           <h3 className='my-4'>
             Your ultimate destination for movies
@@ -74,9 +105,10 @@ function Home() {
           </a>
         </div>
       </div>
+
       <marquee className='bg-dark text-white py-3 fw-bold'>
-  🎬 DISCOVER • WATCH • EXPLORE • REPEAT • WELCOME TO CINESPHERE 🎬
-</marquee>
+        🎬 DISCOVER • WATCH • EXPLORE • REPEAT • WELCOME TO CINESPHERE 🎬
+      </marquee>
 
       {/* Explore Movies section */}
       <div className='container-fluid my-5 py-4' id="explore"
@@ -85,11 +117,26 @@ function Home() {
         <div className='container'>
 
           <h1 className='text-danger text-center fw-bold my-4'>
-           <p> Explore the World of Movies</p>
+            <p>Explore the World of Movies</p>
           </h1>
 
           <div className='d-flex justify-content-center align-items-center flex-row'>
 
+            {/* Filter by Genre */}
+            <select
+              className='form-select w-25 mt-3 me-3'
+              value={genre}
+              onChange={(e)=>setGenre(e.target.value)}
+            >
+              <option>All Genres</option>
+              <option>Action</option>
+              <option>Comedy</option>
+              <option>Thriller</option>
+              <option>Romantic Drama</option>
+              <option>Others</option>
+            </select>
+
+            {/* Search */}
             <input
               type='text'
               onChange={(e)=>setSearchKey(e.target.value)}
