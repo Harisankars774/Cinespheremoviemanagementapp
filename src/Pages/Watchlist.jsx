@@ -22,6 +22,7 @@ function Watchlist() {
            setWatchList(response.data)
         }
    }
+
    const removeFromWatchList=async(id)=>
    {
       if(confirm("Are you sure you want to remove this movie from watchlist?"))
@@ -33,7 +34,6 @@ function Watchlist() {
           }
           getWatchList()
     }
-         
    }
 
   return (
@@ -41,7 +41,11 @@ function Watchlist() {
       <div className='container my-5'>
           <h1 className='text-center text-danger'>MY WATCHLIST</h1>
 
-          <div className='row pt-4'>     
+          {
+            watchList.length==0 ?
+            <h3 className='text-center text-danger mt-5'>YOUR WATCHLIST IS EMPTY!</h3>
+            :
+            <div className='row pt-4'>     
              {
                 watchList?.map((movie)=>(
                    <div key={movie?.id} className='col-lg-4'>
@@ -63,14 +67,14 @@ function Watchlist() {
         <button onClick={()=>removeFromWatchList(movie?.id)} className='btn btn-danger'>Remove from Watchlist</button>
       </Card.Body>
     </Card>    
-                
               </div>
                 ))
              }
           </div>
+          }
     </div>
     </div>
   )
 }
 
-export default Watchlist
+export default Watchlist  
